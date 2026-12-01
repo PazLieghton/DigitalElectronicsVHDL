@@ -52,7 +52,7 @@ proc depurar_voltimetro {proyecto valores} {
     }
     run 28 ms
     if {![batch_mode]} { wave zoom range 0ms 28ms }
-    puts "Lectura nueva cada 13,24 µs. Lecturas BCD: [examine -radix hexadecimal $medidor/lectura1], [examine -radix hexadecimal $medidor/lectura2], [examine -radix hexadecimal $medidor/lectura3]."
+    puts "Ventanas de 13,52 ms. Lecturas BCD: [examine -radix hexadecimal $medidor/lectura1], [examine -radix hexadecimal $medidor/lectura2], [examine -radix hexadecimal $medidor/lectura3]."
     puts "Para verificar el cuadro VGA completo, ejecute: run -all"
     puts "Ondas y captura imagen.ppm de la simulación: $salida"
 }

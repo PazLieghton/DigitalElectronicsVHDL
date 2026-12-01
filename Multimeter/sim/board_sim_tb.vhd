@@ -35,24 +35,19 @@ architecture prueba of board_sim_tb is
         x"1C2222221E021C00", x"4242422424181800", x"0000000000181800");
 
     function color_esperado(x, y : natural) return std_logic_vector is
-        variable texto_x, texto_y, valor, codigo, fila, columna : natural;
+        variable valor, codigo, fila, columna : natural;
     begin
-        if x < 80 or x >= 720 or y < 60 or y >= 540 then return "000"; end if;
-        texto_x := x - 80;
-        texto_y := y - 60;
-        if texto_y mod 160 < 16 or texto_y mod 160 >= 144 then
-            return "000";
-        end if;
-        valor := consignas(texto_y / 160 + 1);
-        case texto_x / 128 is
+        if x >= 800 or y >= 600 or y mod 200 >= 192 then return "000"; end if;
+        valor := consignas(y / 200 + 1);
+        case x / 160 is
             when 0 => codigo := valor / 100;
             when 1 => codigo := 11;
             when 2 => codigo := valor / 10 mod 10;
             when 3 => codigo := valor mod 10;
             when others => codigo := 10;
         end case;
-        fila := ((texto_y mod 160) - 16) / 16;
-        columna := (texto_x mod 128) / 16;
+        fila := (y mod 200) / 24;
+        columna := ((x mod 160) / 8 + 2) / 3;
         if glifos(codigo)(8 * fila + columna) = '1' then return "111"; end if;
         return "000";
     end function;

@@ -1,10 +1,10 @@
--- Tres lecturas d.ddV con cinco celdas de 128 x 128 píxeles por fila.
+-- Tres lecturas d.ddV con cinco celdas de 160 x 200 píxeles por fila.
 library ieee;
 use ieee.numeric_bit.all;
 
 entity mux_logic is
     port (
-        pixel_x, pixel_y : in  bit_vector(9 downto 0);
+        grupo_x, pixel_y : in  bit_vector(9 downto 0);
         reg1, reg2, reg3 : in  bit_vector(11 downto 0);
         char_out         : out bit_vector(3 downto 0);
         font_col, font_row : out bit_vector(2 downto 0)
@@ -16,33 +16,42 @@ architecture structural of mux_logic is
     constant COD_PUNTO   : bit_vector(3 downto 0) := "1011";
     constant COD_ESPACIO : bit_vector(3 downto 0) := "1100";
 
+    -- Quartus calcula estas dos tablas al sintetizar. Cada posición representa
+    -- ocho píxeles horizontales u ocho líneas verticales.
+    type tabla_coord is array (0 to 127) of bit_vector(2 downto 0);
+    function columnas return tabla_coord is
+        variable tabla : tabla_coord := (others => "000");
+    begin
+        for x in 0 to 99 loop
+            tabla(x) := bit_vector(to_unsigned(((x mod 20) + 2) / 3, 3));
+        end loop;
+        return tabla;
+    end function;
+    function filas return tabla_coord is
+        variable tabla : tabla_coord := (others => "111");
+    begin
+        for y in 0 to 74 loop
+            if y mod 25 < 24 then
+                tabla(y) := bit_vector(to_unsigned((y mod 25) / 3, 3));
+            end if;
+        end loop;
+        return tabla;
+    end function;
+    constant col_rom : tabla_coord := columnas;
+    constant fila_rom : tabla_coord := filas;
     signal lectura : bit_vector(11 downto 0);
-    signal bloque_y : unsigned(5 downto 0);
-    signal origen_fuente : unsigned(2 downto 0);
-    signal fila_texto : bit;
-    signal codigo_celda : bit_vector(3 downto 0);
+    signal x, y : unsigned(9 downto 0);
 begin
-    -- Cada panel ocupa diez bloques de 16 líneas. El texto ocupa los ocho centrales.
-    bloque_y <= unsigned(pixel_y(9 downto 4));
-    lectura <= reg1 when bloque_y < 10 else
-               reg2 when bloque_y < 20 else reg3;
-    fila_texto <= '1' when (bloque_y >= 1 and bloque_y <= 8)
-                        or (bloque_y >= 11 and bloque_y <= 18)
-                        or (bloque_y >= 21 and bloque_y <= 28) else '0';
+    x <= unsigned(grupo_x);
+    y <= unsigned(pixel_y);
+    lectura <= reg1 when y < 200 else reg2 when y < 400 else reg3;
+    char_out <= COD_ESPACIO when y >= 600 or x >= 100 else
+                lectura(11 downto 8) when x < 20 else
+                COD_PUNTO when x < 40 else
+                lectura(7 downto 4) when x < 60 else
+                lectura(3 downto 0) when x < 80 else COD_V;
 
-    with pixel_x(9 downto 7) select
-        codigo_celda <= lectura(11 downto 8) when "000",
-                        COD_PUNTO            when "001",
-                        lectura(7 downto 4)  when "010",
-                        lectura(3 downto 0)  when "011",
-                        COD_V                when "100",
-                        COD_ESPACIO          when others;
-    char_out <= codigo_celda when fila_texto = '1' else COD_ESPACIO;
-
-    -- Cada punto de la ROM ocupa 16 x 16 píxeles. Las primeras filas de texto
-    -- corresponden a los bloques 1, 11 y 21, cuyos tres bits inferiores son 1, 3 y 5.
-    origen_fuente <= "001" when bloque_y < 10 else
-                     "011" when bloque_y < 20 else "101";
-    font_row <= bit_vector(bloque_y(2 downto 0) - origen_fuente);
-    font_col <= pixel_x(6 downto 4);
+    -- La última fila de la fuente está vacía y completa el margen entre lecturas.
+    font_col <= col_rom(to_integer(x(6 downto 0)));
+    font_row <= fila_rom(to_integer(y(9 downto 3)));
 end structural;

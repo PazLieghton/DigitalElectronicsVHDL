@@ -12,7 +12,6 @@ end Vga_lab;
 
 architecture estructural of Vga_lab is
     signal grupo_x, v : bit_vector(9 downto 0);
-    signal pixel_x, pixel_y : bit_vector(9 downto 0);
     signal fin_grupo, ultimo_grupo : bit;
     signal fin_linea, fin_cuadro, captura_cuadro : bit;
     signal reg1_frame, reg2_frame, reg3_frame : bit_vector(11 downto 0);
@@ -22,8 +21,6 @@ architecture estructural of Vga_lab is
 
 begin
     -- Ocho píxeles SVGA a 40 MHz duran 200 ns, exactamente cinco ciclos a 25 MHz.
-    -- Las cifras cambian de color cada 16 píxeles. Sus bordes y los de sincronismo
-    -- se pueden generar en los límites de estos grupos de ocho píxeles.
     tiempo_grupo : entity work.contador_binario10(estructural)
         generic map (LAST => "0000000100") -- 5 ciclos por grupo
         port map (clk_i => clk_i, rst_i => '0', ena_i => '1',
@@ -57,13 +54,8 @@ begin
         port map (clk => clk_i, rst => '0', ena => captura_cuadro,
                   d_in => reg3_i, q_out => reg3_frame);
 
-    -- El texto ocupa los 640 x 480 píxeles centrales. Fuera se selecciona un espacio.
-    pixel_x <= bit_vector(unsigned(grupo_x(6 downto 0)) - 10) & "000"
-               when unsigned(grupo_x) >= 10 and unsigned(grupo_x) < 90 else (others => '1');
-    pixel_y <= bit_vector(unsigned(v) - 60)
-               when unsigned(v) >= 60 and unsigned(v) < 540 else (others => '1');
     texto : entity work.mux_logic(structural)
-        port map (pixel_x => pixel_x, pixel_y => pixel_y,
+        port map (grupo_x => grupo_x, pixel_y => v,
                   reg1 => reg1_frame, reg2 => reg2_frame, reg3 => reg3_frame,
                   char_out => caracter, font_col => font_col, font_row => font_row);
 
