@@ -49,8 +49,8 @@
   <header><h1>Simulador de voltímetro</h1><span>FPGA · EP2C5</span></header>
   <div class="desk">
     <figure>
-      <canvas id="vga" width="640" height="480" role="img" aria-label="Salida VGA de los tres canales">Vista del voltímetro. Las lecturas también se indican en los controles.</canvas>
-      <figcaption><span>Salida VGA</span><span>640 × 480</span></figcaption>
+      <canvas id="vga" width="800" height="600" role="img" aria-label="Salida VGA de los tres canales">Vista del voltímetro. Las lecturas también se indican en los controles.</canvas>
+      <figcaption><span>Salida VGA</span><span>800 × 600</span></figcaption>
     </figure>
     <section class="controls" aria-labelledby="inputs-title">
       <h2 id="inputs-title">Tensiones de entrada</h2>
@@ -120,10 +120,10 @@
     }
   }
   function drawRow(channel, count) {
-    const y = 16 + 160 * channel;
+    const y = 76 + 160 * channel;
     const codes = [Math.floor(count / 100), 11, Math.floor(count / 10) % 10, count % 10, 10];
     screen.fillStyle = "#fff";
-    codes.forEach((code, i) => glyph(code, 128 * i, y));
+    codes.forEach((code, i) => glyph(code, 80 + 128 * i, y));
 
   }
   function drawTrace(channel, samples) {
@@ -142,7 +142,7 @@
   }
   function render() {
     screen.fillStyle = "#000";
-    screen.fillRect(0, 0, 640, 480);
+    screen.fillRect(0, 0, vga.width, vga.height);
     const readings = inputs.map(measure);
     readings.forEach(({samples, count}, i) => {
       drawRow(i, count);
