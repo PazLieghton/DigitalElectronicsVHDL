@@ -1,0 +1,9 @@
+v 4
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "tmp/biestables-explicados/tb_ejemplos.vhd" "a887b3185762daec9e3f6e4c6da0d91689e91ef2" "20261129183308.940":
+  entity tb_ejemplos at 1( 0) + 0 on 15;
+  architecture sim of tb_ejemplos at 7( 99) + 0 on 16;
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "output/vhdl/tb_biestables.vhd" "e76efc9df3b58f096a96b0c87deea59f3ed8cf69" "20261129182605.817":
+  entity biestables_cronogramas at 1( 0) + 0 on 11;
+  architecture sim of biestables_cronogramas at 8( 128) + 0 on 12;
+  entity tb_biestables at 147( 5284) + 0 on 13;
+  architecture sim of tb_biestables at 153( 5387) + 0 on 14;

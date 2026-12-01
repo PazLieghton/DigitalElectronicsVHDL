@@ -33,7 +33,7 @@ $fuentes = @(foreach ($linea in Get-Content -LiteralPath (Join-Path $proyecto 'F
     }
 })
 if ($fuentes.Count -eq 0) { throw 'El proyecto no contiene archivos VHDL.' }
-$banco = Join-Path $PSScriptRoot 'board_sim_tb.vhd'
+$bancos = @(Join-Path $PSScriptRoot 'board_sim_tb.vhd'; Join-Path $PSScriptRoot 'medicion_tb.vhd')
 
 # Cada ejecución usa su propia biblioteca de trabajo para evitar mezclar versiones.
 $trabajo = Join-Path ([IO.Path]::GetTempPath()) ('voltimetro-ghdl-' + [guid]::NewGuid().ToString('N'))
@@ -41,8 +41,12 @@ $trabajo = Join-Path ([IO.Path]::GetTempPath()) ('voltimetro-ghdl-' + [guid]::Ne
 try {
     Push-Location -LiteralPath $trabajo
     try {
-        & $ghdl -i --std=93c @fuentes $banco
+        & $ghdl -i --std=93c @fuentes @bancos
         if ($LASTEXITCODE -ne 0) { throw 'GHDL no pudo importar las fuentes.' }
+        & $ghdl -m --std=93c medicion_tb
+        if ($LASTEXITCODE -ne 0) { throw 'GHDL no pudo elaborar la prueba de medicion.' }
+        & $ghdl -r --std=93c medicion_tb --assert-level=error
+        if ($LASTEXITCODE -ne 0) { throw 'Fallo la prueba de estabilidad o de respuesta a escalones.' }
         & $ghdl -m --std=93c board_sim_tb
         if ($LASTEXITCODE -ne 0) { throw 'GHDL no pudo elaborar el banco de pruebas.' }
         & $ghdl -r --std=93c board_sim_tb "-gCANAL1_CV=$Canal1" "-gCANAL2_CV=$Canal2" "-gCANAL3_CV=$Canal3" --assert-level=error

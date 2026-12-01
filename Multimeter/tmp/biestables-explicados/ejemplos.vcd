@@ -1,0 +1,365 @@
+$date
+  Sun Nov 29 15:33:09 2026
+$end
+$version
+  GHDL v0
+$end
+$timescale
+  1 fs
+$end
+$scope module standard $end
+$upscope $end
+$scope module textio $end
+$upscope $end
+$scope module std_logic_1164 $end
+$upscope $end
+$scope module env $end
+$upscope $end
+$scope module tb_ejemplos $end
+$var reg 1 ! c $end
+$var reg 1 " j $end
+$var reg 1 # k $end
+$var reg 1 $ t $end
+$var reg 1 % e $end
+$var reg 1 & si $end
+$var reg 1 ' rst $end
+$var reg 1 ( load $end
+$var reg 1 ) fast_jk $end
+$var reg 1 * slow_jk $end
+$var reg 1 + t_d $end
+$var reg 1 , te_d $end
+$var reg 1 - t_jk $end
+$var reg 1 . te_jk $end
+$var reg 4 / r_p[3:0] $end
+$var reg 4 0 r_s[3:0] $end
+$var reg 4 1 r_sync[3:0] $end
+$var reg 4 2 r_async[3:0] $end
+$var reg 4 3 a[3:0] $end
+$var reg 4 4 shift_sync[3:0] $end
+$var reg 4 5 shift_async[3:0] $end
+$var reg 1 6 u $end
+$var reg 1 7 d_scan $end
+$var reg 1 8 d_normal $end
+$var reg 1 9 te $end
+$var reg 1 : ti $end
+$var reg 1 ; q_scan $end
+$var reg 1 < pre $end
+$var reg 1 = clr $end
+$var reg 1 > d_force $end
+$var reg 1 ? m $end
+$var reg 1 @ mn $end
+$var reg 1 A q_force $end
+$var reg 1 B qn $end
+$var reg 1 C hm $end
+$var reg 1 D hs $end
+$scope module cells(3) $end
+$var reg 1 E p_i $end
+$var reg 1 F rst_i $end
+$upscope $end
+$scope module cells(2) $end
+$var reg 1 G p_i $end
+$var reg 1 H rst_i $end
+$upscope $end
+$scope module cells(1) $end
+$var reg 1 I p_i $end
+$var reg 1 J rst_i $end
+$upscope $end
+$scope module cells(0) $end
+$var reg 1 K p_i $end
+$var reg 1 L rst_i $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+0!
+0"
+0#
+0$
+0%
+0&
+0'
+0(
+0)
+0*
+0+
+0,
+0-
+0.
+b0000 /
+b0000 0
+b0000 1
+b0000 2
+b0000 3
+b0000 4
+b0000 5
+06
+07
+08
+09
+0:
+0;
+0<
+1=
+0>
+0?
+0@
+0A
+0B
+0C
+0D
+0E
+0F
+0G
+0H
+0I
+0J
+0K
+0L
+#2000000
+1@
+1B
+#10000000
+1<
+0=
+#12000000
+0@
+0B
+#13000000
+1?
+1A
+#20000000
+0<
+1=
+#21000000
+0?
+0A
+#23000000
+1@
+1B
+#30000000
+17
+18
+0=
+1>
+1C
+#32000000
+0@
+#33000000
+1?
+#40000000
+1"
+1$
+1%
+1&
+b0001 4
+b0001 5
+16
+#50000000
+1!
+1)
+1+
+1,
+1-
+1.
+b0001 0
+b0001 1
+b0001 2
+b0011 4
+b0011 5
+1;
+0C
+1D
+#52000000
+0B
+#53000000
+1A
+#60000000
+0!
+1*
+1C
+0D
+#70000000
+0"
+0%
+0&
+b0010 4
+b0010 5
+06
+07
+19
+#80000000
+1!
+0+
+0-
+b0010 0
+b0010 1
+b0010 2
+b0100 4
+b0100 5
+0;
+0C
+1D
+#90000000
+0!
+1C
+0D
+#100000000
+1#
+0$
+1%
+1&
+b0101 4
+b0101 5
+#110000000
+1!
+0)
+b0101 0
+b0101 1
+b0101 2
+b1011 4
+b1011 5
+0C
+1D
+#120000000
+0!
+0*
+1C
+0D
+#130000000
+1"
+1$
+16
+#140000000
+1!
+1)
+1+
+0,
+1-
+0.
+b1011 0
+b1011 1
+b1011 2
+b0111 4
+b0111 5
+0C
+1D
+#150000000
+0!
+1*
+1C
+0D
+#160000000
+0%
+0&
+b0110 4
+b0110 5
+06
+#170000000
+1!
+0)
+0+
+0-
+b0110 0
+b0110 1
+b0110 2
+b1100 4
+b1100 5
+0C
+1D
+#180000000
+0!
+0*
+1C
+0D
+#190000000
+1'
+b0000 2
+b0000 5
+1F
+1H
+1J
+1L
+#200000000
+1!
+1)
+1+
+1-
+b0000 0
+b0000 1
+b0000 4
+0C
+1D
+#210000000
+0!
+0'
+1(
+1*
+b1010 2
+b1010 3
+b0100 5
+1C
+0D
+1E
+0F
+1I
+0J
+#220000000
+1!
+0)
+0+
+0-
+b1010 /
+b1010 1
+b0100 4
+0C
+1D
+#230000000
+0!
+1&
+0(
+0*
+b0101 4
+b0101 5
+1C
+0D
+0E
+0H
+0I
+0L
+#240000000
+1!
+1)
+1+
+1-
+b0001 0
+b0101 1
+b0101 2
+b1011 4
+b1011 5
+0C
+1D
+#250000000
+0!
+1'
+1(
+1*
+b0000 2
+b0001 5
+1C
+0D
+1F
+1H
+1J
+1L
+#260000000
+1!
+0)
+0+
+0-
+b0000 /
+b0000 0
+b0000 1
+b0001 4
+0C
+1D
+#270000000

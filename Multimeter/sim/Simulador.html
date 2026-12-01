@@ -62,7 +62,7 @@
   </div>
   <details id="sampling">
     <summary>Muestreo digital</summary>
-    <p class="note">Cada traza muestra las 330 muestras de una ventana. El ciclo 331 guarda la cuenta.</p>
+    <p class="note">La traza muestra un período de 330 muestras de la entrada ideal. Para una tensión fija, ese patrón se repite 1024 veces durante la medición. La FPGA cuenta los pulsos altos en las 337 920 muestras y redondea el resultado a centésimas de voltio.</p>
     <div id="traces"></div>
   </details>
   <p class="note">Entradas ideales. El desplazamiento de cero de la red RC depende de la placa.</p>
@@ -81,7 +81,7 @@
   const pins = [[89, 87], [88, 74], [100, 75]];
   const range = [], number = [], traces = [], counts = [];
   const sweep = find("sweep");
-  const samplesPerWindow = 330;
+  const samplesPerPeriod = 330;
   let playing = false;
   let animation = 0;
   let lastFrame = 0;
@@ -99,7 +99,7 @@
 
   // Fuente ideal de densidad de pulsos. El instrumento cuenta las muestras altas.
   function measure(centivolts) {
-    const samples = new Uint8Array(samplesPerWindow);
+    const samples = new Uint8Array(samplesPerPeriod);
     let phase = 0, count = 0;
     for (let i = 0; i < samples.length; i++) {
       phase += centivolts;
@@ -124,9 +124,7 @@
     const codes = [Math.floor(count / 100), 11, Math.floor(count / 10) % 10, count % 10, 10];
     screen.fillStyle = "#fff";
     codes.forEach((code, i) => glyph(code, 128 * i, y));
-    screen.fillStyle = colors[channel];
-    screen.fillRect(155, y + 128, count, 8);
-    for (let x = 156; x <= 484; x += 4) screen.fillRect(x, y + 135, 1, 1);
+
   }
   function drawTrace(channel, samples) {
     const ctx = traces[channel].getContext("2d");

@@ -1,0 +1,33 @@
+v 4
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "output/vhdl/tb_practica.vhd" "118aa09917bef6f90a3c42377fe7d7409203f5e5" "20261129200152.136":
+  entity tb_practica at 1( 0) + 0 on 39;
+  architecture sim of tb_practica at 8( 127) + 0 on 40;
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "output/vhdl/practica_vhdl.vhd" "db05fcc0b4502336a7719536ba1ae03e60f65638" "20261129200152.129":
+  entity ha at 2( 60) + 0 on 11;
+  architecture logic of ha at 7( 170) + 0 on 12;
+  entity fa at 13( 242) + 0 on 13;
+  architecture structural of fa at 18( 356) + 0 on 14;
+  entity add_n at 27( 578) + 0 on 15;
+  architecture structural of add_n at 36( 821) + 0 on 16;
+  entity addsub_n at 48( 1141) + 0 on 17;
+  architecture structural of addsub_n at 57( 1388) + 0 on 18;
+  entity mux1 at 67( 1649) + 0 on 19;
+  architecture logic of mux1 at 72( 1763) + 0 on 20;
+  entity mux4 at 78( 1875) + 0 on 21;
+  architecture structural of mux4 at 84( 2050) + 0 on 22;
+  entity barrel8 at 92( 2271) + 0 on 23;
+  architecture muxes of barrel8 at 99( 2472) + 0 on 24;
+  entity dff at 108( 2805) + 0 on 25;
+  architecture rtl of dff at 113( 2926) + 0 on 26;
+  entity reg4 at 128( 3185) + 0 on 27;
+  architecture rtl of reg4 at 135( 3372) + 0 on 28;
+  entity reg_n at 148( 3613) + 0 on 29;
+  architecture rtl of reg_n at 156( 3835) + 0 on 30;
+  entity count2 at 174( 4305) + 0 on 31;
+  architecture structural of count2 at 179( 4440) + 0 on 32;
+  entity count4 at 195( 5105) + 0 on 33;
+  architecture structural of count4 at 200( 5240) + 0 on 34;
+  entity detect1001 at 214( 5645) + 0 on 35;
+  architecture rtl of detect1001 at 219( 5767) + 0 on 36;
+  entity count_n at 241( 6245) + 0 on 37;
+  architecture structural of count_n at 248( 6420) + 0 on 38;

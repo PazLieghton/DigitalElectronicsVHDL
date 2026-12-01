@@ -1,0 +1,10 @@
+v 4
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "tmp/decodificadores-explicados/tb_hoja.vhd" "a0e367de9e493859b9f1c038d9c175d46c8bb18c" "20261129192218.736":
+  entity tb_hoja at 1( 0) + 0 on 15;
+  architecture sim of tb_hoja at 8( 121) + 0 on 16;
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "output/vhdl/tb_logica.vhd" "f057fe5c9d211be416b0152c2784192f713edc38" "20261129191744.388":
+  entity tb_logica at 1( 0) + 0 on 11;
+  architecture sim of tb_logica at 8( 125) + 0 on 12;
+file "C:\Users\pazli\Documents\Github\VHDL\DigitalElectronicsVHDL\Multimeter\" "output/vhdl/tb_redes.vhd" "fc106c3cb42c00833d78e5f77bbbb52fb6dd912c" "20261129191744.389":
+  entity tb_redes at 1( 0) + 0 on 13;
+  architecture sim of tb_redes at 8( 124) + 0 on 14;

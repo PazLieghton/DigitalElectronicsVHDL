@@ -30,7 +30,9 @@ proc depurar_voltimetro {proyecto valores} {
     set senales [list \
         [list Entradas binary sim:/board_sim_tb/muestras] \
         [list Realimentacion binary $placa/salidas] \
-        [list Reloj_25MHz binary $medidor/clk_i] \
+        [list Reloj_pixel binary $medidor/clk_i] \
+        [list HS_P79 binary $placa/hs] \
+        [list VS_P99 binary $placa/vs] \
         [list Fin_ventana binary $medidor/fin_ventana]]
     foreach canal {1 2 3} {
         lappend senales [list Cuenta_BCD_$canal hexadecimal $medidor/canal$canal/cuenta_bcd]
@@ -48,10 +50,10 @@ proc depurar_voltimetro {proyecto valores} {
             add wave -label $etiqueta -radix $formato $ruta
         }
     }
-    run 80 us
-    if {![batch_mode]} { wave zoom range 0us 42us }
-    puts "Ventanas de 13,24 us. Lecturas BCD: [examine -radix hexadecimal $medidor/lectura1], [examine -radix hexadecimal $medidor/lectura2], [examine -radix hexadecimal $medidor/lectura3]."
-    puts "Para completar los dos cuadros VGA, ejecute: run -all"
+    run 28 ms
+    if {![batch_mode]} { wave zoom range 0ms 28ms }
+    puts "Ventanas de 13,52 ms. Lecturas BCD: [examine -radix hexadecimal $medidor/lectura1], [examine -radix hexadecimal $medidor/lectura2], [examine -radix hexadecimal $medidor/lectura3]."
+    puts "Para verificar el cuadro VGA completo, ejecute: run -all"
     puts "Ondas y captura imagen.ppm de la simulación: $salida"
 }
 
