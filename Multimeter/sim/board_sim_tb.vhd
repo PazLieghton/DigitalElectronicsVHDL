@@ -64,7 +64,6 @@ begin
     osc <= not osc after 10 ns when not listo else '0';
     p2_in(13) <= muestras(1);  -- P89
     p2_in(12) <= muestras(2);  -- P88
-    p2_in(15) <= '1';          -- P144: pulsador de reset en reposo.
     p2_io2(22) <= muestras(3); -- P100
 
     estimular : process

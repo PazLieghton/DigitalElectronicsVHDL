@@ -62,7 +62,7 @@
   </div>
   <details id="sampling">
     <summary>Muestreo digital</summary>
-    <p class="note">La traza muestra un período de 330 muestras de la entrada ideal. Para una tensión fija, ese patrón se repite 1024 veces durante la medición. La FPGA cuenta los pulsos altos en las 337 920 muestras y redondea el resultado a centésimas de voltio.</p>
+    <p class="note">La FPGA cuenta las muestras altas en cada ventana de 330 muestras. Cada una representa 0,01 V.</p>
     <div id="traces"></div>
   </details>
   <p class="note">Entradas ideales. El desplazamiento de cero de la red RC depende de la placa.</p>
