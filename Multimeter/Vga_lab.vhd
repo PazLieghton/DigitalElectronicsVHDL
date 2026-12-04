@@ -16,8 +16,7 @@ architecture estructural of Vga_lab is
     signal fin_linea, fin_cuadro, captura_cuadro : bit;
     signal reg1_frame, reg2_frame, reg3_frame : bit_vector(11 downto 0);
     signal font_col, font_row : bit_vector(2 downto 0);
-    signal hs, vs, hs_rom, vs_rom : bit;
-    signal marco, marco_rom, punto_rom, pixel, blanco : bit;
+    signal hs, vs, punto_rom : bit;
     signal caracter : bit_vector(3 downto 0);
 
 begin
@@ -64,30 +63,13 @@ begin
         port map (clk => clk_i, char_address => caracter,
                   font_col => font_col, font_row => font_row, data_out => punto_rom);
 
-    -- El ajuste automático del monitor necesita bordes visibles aunque cambien
-    -- las cifras. El marco ocupa ocho píxeles dentro de cada borde del área activa.
-    marco <= '1' when unsigned(grupo_x) < 100 and unsigned(v) < 600 and
-                      (unsigned(grupo_x) = 0 or unsigned(grupo_x) = 99 or
-                       unsigned(v) < 8 or unsigned(v) >= 592) else '0';
+    -- La ROM registra un píxel por flanco. HS y VS llevan el mismo retardo.
+    ret_hs : entity work.ffd(ffd_arq)
+        port map (clk => clk_i, rst => '0', d => hs, q => hs_o);
+    ret_vs : entity work.ffd(ffd_arq)
+        port map (clk => clk_i, rst => '0', d => vs, q => vs_o);
 
-    -- La ROM entrega el punto un ciclo después de recibir sus coordenadas.
-    alinear_marco : entity work.ffd(ffd_arq)
-        port map (clk => clk_i, rst => '0', d => marco, q => marco_rom);
-    alinear_hs : entity work.ffd(ffd_arq)
-        port map (clk => clk_i, rst => '0', d => hs, q => hs_rom);
-    alinear_vs : entity work.ffd(ffd_arq)
-        port map (clk => clk_i, rst => '0', d => vs, q => vs_rom);
-
-    -- Los pines reciben datos registrados. Vídeo y sincronismos salen en el mismo flanco.
-    pixel <= punto_rom or marco_rom;
-    salida_rgb : entity work.ffd(ffd_arq)
-        port map (clk => clk_i, rst => '0', d => pixel, q => blanco);
-    salida_hs : entity work.ffd(ffd_arq)
-        port map (clk => clk_i, rst => '0', d => hs_rom, q => hs_o);
-    salida_vs : entity work.ffd(ffd_arq)
-        port map (clk => clk_i, rst => '0', d => vs_rom, q => vs_o);
-
-    red_o <= blanco;
-    grn_o <= blanco;
-    blu_o <= blanco;
+    red_o <= punto_rom;
+    grn_o <= punto_rom;
+    blu_o <= punto_rom;
 end estructural;
