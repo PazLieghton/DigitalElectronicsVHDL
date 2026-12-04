@@ -16,35 +16,50 @@ architecture structural of mux_logic is
     constant COD_PUNTO   : bit_vector(3 downto 0) := "1011";
     constant COD_ESPACIO : bit_vector(3 downto 0) := "1100";
 
-    -- Una dirección representa ocho píxeles u ocho líneas. Quartus resuelve las
-    -- divisiones al construir las tablas. Cada punto de la fuente mide 24 x 24.
+    -- Cada columna horizontal del contador representa ocho píxeles.
     type tabla_coord is array (0 to 127) of bit_vector(2 downto 0);
+    function columna_celda(local : natural) return natural is
+    begin
+        if local < 2 then return 0;
+        elsif local >= 18 then return 7;
+        else return (local - 2) / 2;
+        end if;
+    end function;
+
     function columnas return tabla_coord is
         variable tabla : tabla_coord := (others => "000");
         variable local : natural range 0 to 19;
+        variable columna : natural range 0 to 7;
     begin
-        -- Márgenes de 40 píxeles. El punto decimal usa los 80 píxeles
-        -- centrales de su celda. Los otros cuatro caracteres usan 160 cada uno.
+        -- Las cifras ocupan celdas de 160 píxeles. Dos grupos por columna
+        -- de la fuente dan puntos de 16 x 16 píxeles, centrados en cada celda.
         for x in 5 to 94 loop
             if x < 25 then
                 local := x - 5;
+                columna := columna_celda(local);
             elsif x < 35 then
-                local := (x - 25) + 5;
+                local := x - 25;
+                if local < 3 then columna := 0;
+                elsif local < 5 then columna := 3;
+                elsif local < 7 then columna := 4;
+                else columna := 7;
+                end if;
             else
                 local := (x - 35) mod 20;
+                columna := columna_celda(local);
             end if;
-            tabla(x) := bit_vector(to_unsigned((local + 2) / 3, 3));
+            tabla(x) := bit_vector(to_unsigned(columna, 3));
         end loop;
         return tabla;
     end function;
     function filas return tabla_coord is
         variable tabla : tabla_coord := (others => "111");
     begin
-        -- Siete filas visibles por carácter: 16 + 7 x 24 + 16 = 200 líneas.
-        -- La octava fila de la ROM está vacía y sirve para ambos márgenes.
+        -- Siete filas visibles, cada una de 16 líneas; los márgenes centran
+        -- el carácter en su franja de 200 líneas. La octava fila está vacía.
         for y in 0 to 74 loop
-            if y mod 25 >= 2 and y mod 25 < 23 then
-                tabla(y) := bit_vector(to_unsigned(((y mod 25) - 2) / 3, 3));
+            if y mod 25 >= 5 and y mod 25 < 19 then
+                tabla(y) := bit_vector(to_unsigned(((y mod 25) - 5) / 2, 3));
             end if;
         end loop;
         return tabla;
