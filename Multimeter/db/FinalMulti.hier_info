@@ -359,6 +359,7 @@ q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 |acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal1
 clk_i => sigma_delta:entrada.clk
+clk_i => ffd:sincronizar_muestra.clk
 clk_i => contador_binario10:fraccion.clk_i
 clk_i => bcd_counter:bloques.clk
 clk_i => bcd_counter_3d:contador.clk
@@ -367,6 +368,7 @@ clk_i => reg_12bit:resultado.clk
 rst_i => borrar_fraccion.IN0
 rst_i => borrar_bcd.IN1
 rst_i => sigma_delta:entrada.rst
+rst_i => ffd:sincronizar_muestra.rst
 rst_i => ffd:retardo_captura.rst
 rst_i => reg_12bit:resultado.rst
 entrada_i => sigma_delta:entrada.data_volt_in
@@ -395,6 +397,13 @@ data_volt_out <= ffd:ffd_inst.q
 
 
 |acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal1|sigma_delta:entrada|ffd:ffd_inst
+clk => q~reg0.CLK
+rst => q.OUTPUTSELECT
+d => q.DATAA
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal1|ffd:sincronizar_muestra
 clk => q~reg0.CLK
 rst => q.OUTPUTSELECT
 d => q.DATAA
@@ -973,6 +982,7 @@ q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 |acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal2
 clk_i => sigma_delta:entrada.clk
+clk_i => ffd:sincronizar_muestra.clk
 clk_i => contador_binario10:fraccion.clk_i
 clk_i => bcd_counter:bloques.clk
 clk_i => bcd_counter_3d:contador.clk
@@ -981,6 +991,7 @@ clk_i => reg_12bit:resultado.clk
 rst_i => borrar_fraccion.IN0
 rst_i => borrar_bcd.IN1
 rst_i => sigma_delta:entrada.rst
+rst_i => ffd:sincronizar_muestra.rst
 rst_i => ffd:retardo_captura.rst
 rst_i => reg_12bit:resultado.rst
 entrada_i => sigma_delta:entrada.data_volt_in
@@ -1009,6 +1020,13 @@ data_volt_out <= ffd:ffd_inst.q
 
 
 |acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal2|sigma_delta:entrada|ffd:ffd_inst
+clk => q~reg0.CLK
+rst => q.OUTPUTSELECT
+d => q.DATAA
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal2|ffd:sincronizar_muestra
 clk => q~reg0.CLK
 rst => q.OUTPUTSELECT
 d => q.DATAA
@@ -1587,6 +1605,7 @@ q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
 
 |acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal3
 clk_i => sigma_delta:entrada.clk
+clk_i => ffd:sincronizar_muestra.clk
 clk_i => contador_binario10:fraccion.clk_i
 clk_i => bcd_counter:bloques.clk
 clk_i => bcd_counter_3d:contador.clk
@@ -1595,6 +1614,7 @@ clk_i => reg_12bit:resultado.clk
 rst_i => borrar_fraccion.IN0
 rst_i => borrar_bcd.IN1
 rst_i => sigma_delta:entrada.rst
+rst_i => ffd:sincronizar_muestra.rst
 rst_i => ffd:retardo_captura.rst
 rst_i => reg_12bit:resultado.rst
 entrada_i => sigma_delta:entrada.data_volt_in
@@ -1623,6 +1643,13 @@ data_volt_out <= ffd:ffd_inst.q
 
 
 |acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal3|sigma_delta:entrada|ffd:ffd_inst
+clk => q~reg0.CLK
+rst => q.OUTPUTSELECT
+d => q.DATAA
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|acyiib|Voltimetro_toplevel:nucleo|Voltimetro:voltimetro_i|canal_medicion:canal3|ffd:sincronizar_muestra
 clk => q~reg0.CLK
 rst => q.OUTPUTSELECT
 d => q.DATAA

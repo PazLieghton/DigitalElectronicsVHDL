@@ -8,7 +8,7 @@ entity canal_medicion is
 end canal_medicion;
 
 architecture estructural of canal_medicion is
-    signal muestra_q, ultima_alta, fin_bloque_alto, suma_centesima : bit;
+    signal muestra_q, muestra_sync, ultima_alta, fin_bloque_alto, suma_centesima : bit;
     signal borrar_fraccion, publicar, borrar_bcd : bit;
     signal bloques_altos : bit_vector(3 downto 0);
     signal cuenta_bcd : bit_vector(11 downto 0);
@@ -20,13 +20,18 @@ begin
     -- La red RC recibe la muestra invertida por el pin de realimentación.
     feedback_o <= not muestra_q;
 
+    -- La realimentación usa la primera etapa. Los contadores reciben la muestra
+    -- después de un flanco adicional para estabilizarla dentro del circuito.
+    sincronizar_muestra : entity work.ffd(ffd_arq)
+        port map (clk => clk_i, rst => rst_i, d => muestra_q, q => muestra_sync);
+
     -- Una centésima equivale a diez bloques de 1024 muestras altas.
     borrar_fraccion <= rst_i or fin_ventana_i;
     fraccion : entity work.contador_binario10(estructural)
         generic map (LAST => "1111111111") -- 1023
-        port map (clk_i => clk_i, rst_i => borrar_fraccion, ena_i => muestra_q,
+        port map (clk_i => clk_i, rst_i => borrar_fraccion, ena_i => muestra_sync,
                   q_o => open, ultimo_o => ultima_alta);
-    fin_bloque_alto <= muestra_q and ultima_alta;
+    fin_bloque_alto <= muestra_sync and ultima_alta;
     bloques : entity work.bcd_counter(structural)
         port map (clk => clk_i, rst => borrar_fraccion, ena => fin_bloque_alto,
                   q_out => bloques_altos, co => open);
