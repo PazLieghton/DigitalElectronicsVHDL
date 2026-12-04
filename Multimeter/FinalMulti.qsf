@@ -81,4 +81,11 @@ set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to p2_io1[11]
 set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to p2_io1[4]
 set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to p2_io1[5]
 
+# Registros de salida junto a los pines VGA: HS, VS, rojo, verde y azul.
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to p2_io1[7]
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to p2_io2[21]
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to p2_io2[19]
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to p2_io2[16]
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to p2_io1[10]
+
 set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

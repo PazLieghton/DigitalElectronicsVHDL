@@ -13,10 +13,12 @@ begin
                   fin_ventana_i => fin_ventana, feedback_o => open, lectura_o => lectura);
 
     probar : process
-        constant muestras_por_ventana : positive := 330 * 1024;
+        constant muestras_por_ventana : positive := 3300 * 1024;
+        type tabla_bcd is array (positive range <>) of bit_vector(11 downto 0);
+        constant resultados : tabla_bcd := (x"165", x"330", x"000", x"001", x"000", x"001", x"219");
         variable residuo : natural := 0;
         variable objetivo : natural;
-        variable lectura_anterior : bit_vector(11 downto 0);
+        variable lectura_esperada : bit_vector(11 downto 0) := x"000";
         procedure pulso is
         begin
             wait for 20 ns;
@@ -28,15 +30,23 @@ begin
         rst <= '1';
         pulso;
         rst <= '0';
-        for ventana in 1 to 6 loop
-            lectura_anterior := lectura;
+        for ventana in resultados'range loop
             for i in 0 to muestras_por_ventana - 1 loop
                 case ventana is
-                    when 1 | 2 | 3 =>
+                    when 1 =>
                         -- Alterna entre 1,30 y 2,00 V cada 330 muestras. La media es 1,65 V.
                         if (i / 330) mod 2 = 0 then objetivo := 130; else objetivo := 200; end if;
-                    when 4 => objetivo := 330;
-                    when 5 => objetivo := 0;
+                    when 2 => objetivo := 330;
+                    when 3 =>
+                        -- El biestable de entrada entrega este último pulso en la próxima ventana.
+                        if i = muestras_por_ventana - 1 then objetivo := 330; else objetivo := 0; end if;
+                    when 4 | 5 | 6 =>
+                        -- 5119 altas; en la cuarta se suma la primera muestra y en la sexta, la última.
+                        if i < 5119 or (ventana = 6 and i = muestras_por_ventana - 2) then
+                            objetivo := 330;
+                        else
+                            objetivo := 0;
+                        end if;
                     when others => objetivo := 219;
                 end case;
                 residuo := residuo + objetivo;
@@ -46,24 +56,18 @@ begin
                 else
                     muestra <= '0';
                 end if;
-                assert fin_ventana = '0' report "Duracion de ventana insuficiente" severity failure;
+                assert (fin_ventana = '1') = (i = muestras_por_ventana - 1)
+                    report "Fin de ventana fuera de la muestra 3379200" severity failure;
                 pulso;
-                assert lectura = lectura_anterior report "La lectura cambio entre capturas" severity failure;
+                assert lectura = lectura_esperada
+                    report "Lectura incorrecta en ventana" & integer'image(ventana) &
+                           ", muestra" & integer'image(i) severity failure;
             end loop;
-            assert fin_ventana = '1' report "Falta la captura al cerrar la ventana" severity failure;
-            pulso;
-            case ventana is
-                when 1 | 2 | 3 =>
-                    assert lectura = x"165" report "El ruido simetrico altero la media de 1,65 V" severity failure;
-                when 4 =>
-                    assert lectura = x"330" report "Fallo el escalon a fondo de escala" severity failure;
-                when 5 =>
-                    assert lectura = x"000" report "Fallo el escalon a cero" severity failure;
-                when others =>
-                    assert lectura = x"219" report "Fallo el escalon a 2,19 V" severity failure;
-            end case;
+            lectura_esperada := resultados(ventana);
         end loop;
-        report "Medicion verificada: tres ventanas a 1,65 V con ruido, escalones a 3,30, 0 y 2,19 V." severity note;
+        pulso;
+        assert lectura = lectura_esperada report "Ultima lectura incorrecta" severity failure;
+        report "Ventanas continuas de 3300 bloques: escala, redondeo y muestras de los extremos verificados." severity note;
         wait;
     end process;
 end architecture;

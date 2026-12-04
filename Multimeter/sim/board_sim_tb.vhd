@@ -18,6 +18,8 @@ architecture prueba of board_sim_tb is
     constant columnas_linea : positive := 1056;
     constant filas_cuadro : positive := 628;
     constant periodo_pixel : time := 25 ns;
+    constant periodo_cuadro : time := columnas_linea * filas_cuadro * periodo_pixel;
+    constant periodo_medicion : time := 3300 * 1024 * 40 ns;
     signal osc : std_logic := '0';
     signal p1 : std_logic_vector(1 to 24);
     signal p2_io1 : std_logic_vector(3 to 11);
@@ -35,19 +37,24 @@ architecture prueba of board_sim_tb is
         x"1C2222221E021C00", x"4242422424181800", x"0000000000181800");
 
     function color_esperado(x, y : natural) return std_logic_vector is
-        variable valor, codigo, fila, columna : natural;
+        variable valor, codigo, fila, columna, origen : natural;
     begin
-        if x >= 800 or y >= 600 or y mod 200 >= 192 then return "000"; end if;
+        if x >= 800 or y >= 600 then return "000"; end if;
+        if x < 8 or x >= 792 or y < 8 or y >= 592 then return "111"; end if;
+        if y mod 200 < 16 or y mod 200 >= 184 then return "000"; end if;
+
         valor := consignas(y / 200 + 1);
-        case x / 160 is
-            when 0 => codigo := valor / 100;
-            when 1 => codigo := 11;
-            when 2 => codigo := valor / 10 mod 10;
-            when 3 => codigo := valor mod 10;
-            when others => codigo := 10;
+        case x is
+            when 40 to 199  => codigo := valor / 100;       origen := 40;
+            when 200 to 279 => codigo := 11;                origen := 160;
+            when 280 to 439 => codigo := valor / 10 mod 10; origen := 280;
+            when 440 to 599 => codigo := valor mod 10;      origen := 440;
+            when 600 to 759 => codigo := 10;                origen := 600;
+            when others => return "000";
         end case;
-        fila := (y mod 200) / 24;
-        columna := ((x mod 160) / 8 + 2) / 3;
+        if x < origen + 8 or x >= origen + 152 then return "000"; end if;
+        fila := ((y mod 200) - 16) / 24;
+        columna := 1 + (x - origen - 8) / 24;
         if glifos(codigo)(8 * fila + columna) = '1' then return "111"; end if;
         return "000";
     end function;
@@ -66,7 +73,7 @@ begin
         variable patron : std_logic_vector(1 to 3);
     begin
         -- Un nivel distinto en cada pin por turno comprueba incluso el orden de los canales.
-        wait for 1 ms;
+        wait for 200 ns;
         for canal in consignas'range loop
             patron := (others => '0');
             patron(canal) := '1';
@@ -131,8 +138,8 @@ begin
         for i in cabecera'range loop
             write(imagen, cabecera(i));
         end loop;
-        -- Tras dos flancos VS ya se publicó una ventana completa con las tres consignas.
-        wait until rising_edge(vs);
+        -- Se espera una medición completa y el cuadro en el que se publican las lecturas.
+        wait for periodo_medicion;
         wait until rising_edge(vs);
         for y in 601 to filas_cuadro - 1 loop
             wait until falling_edge(hs);
@@ -172,8 +179,8 @@ begin
 
     vigilar : process
     begin
-        wait until listo for 80 ms;
-        assert listo report "No se completo la captura VGA en 80 ms" severity failure;
+        wait until listo for periodo_medicion + 4 * periodo_cuadro;
+        assert listo report "No se completo la captura VGA tras una medicion y cuatro cuadros" severity failure;
         wait;
     end process;
 end architecture;
