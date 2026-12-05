@@ -1,0 +1,1167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project source="4.1.0" version="1.0">
+  <!--Open with Logisim Evolution. Quartus project sources remain unchanged.-->
+  <lib desc="#Wiring" name="0" />
+  <lib desc="#Gates" name="1" />
+  <lib desc="#Plexers" name="2" />
+  <lib desc="#Arithmetic" name="3" />
+  <lib desc="#Memory" name="4" />
+  <lib desc="#I/O" name="5" />
+  <lib desc="#HDL-IP" name="6">
+    <tool name="VHDL Entity">
+      <a name="content">library ieee;
+use ieee.std_logic_1164.all;
+entity VHDL_Component is
+    port (a : in std_logic; y : out std_logic);
+end VHDL_Component;
+architecture template of VHDL_Component is
+begin
+    y &lt;= a;
+end template;</a>
+    </tool>
+  </lib>
+  <lib desc="#Base" name="7">
+    <tool name="Text Tool">
+      <a name="text" val="" />
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </tool>
+  </lib>
+  <main name="Voltimetro_EP2C5" />
+  <options>
+    <a name="gateUndefined" val="ignore" />
+    <a name="simlimit" val="10000" />
+    <a name="simrand" val="0" />
+  </options>
+  <mappings />
+  <toolbar>
+    <tool lib="7" name="Poke Tool" />
+    <tool lib="7" name="Edit Tool" />
+    <tool lib="0" name="Pin" />
+    <tool lib="7" name="Text Tool" />
+  </toolbar>
+  <vhdl name="Voltimetro_toplevel_Logisim" appearance="logisim_evolution">library ieee;
+use ieee.std_logic_1164.all;
+
+entity Voltimetro_toplevel_Logisim is
+    port (
+        clk_i : in std_logic;
+        rst_i : in std_logic;
+        data_volt_in_i : in std_logic_vector(2 downto 0);
+        data_volt_out_o : out std_logic_vector(2 downto 0);
+        hs_o : out std_logic;
+        vs_o : out std_logic;
+        red_o : out std_logic;
+        grn_o : out std_logic;
+        blu_o : out std_logic
+    );
+end Voltimetro_toplevel_Logisim;
+
+architecture adaptador of Voltimetro_toplevel_Logisim is
+    signal clk_bit, rst_bit : bit;
+    signal entradas_bit, salidas_bit : bit_vector(2 downto 0);
+    signal hs_bit, vs_bit, rojo_bit, verde_bit, azul_bit : bit;
+begin
+    clk_bit &lt;= to_bit(clk_i);
+    rst_bit &lt;= to_bit(rst_i);
+    entradas_bit &lt;= to_bitvector(data_volt_in_i);
+
+    nucleo : entity work.Voltimetro_toplevel(Voltimetro_toplevel_arq)
+        port map (
+            clk_i =&gt; clk_bit,
+            rst_i =&gt; rst_bit,
+            data_volt_in_i =&gt; entradas_bit,
+            data_volt_out_o =&gt; salidas_bit,
+            hs_o =&gt; hs_bit,
+            vs_o =&gt; vs_bit,
+            red_o =&gt; rojo_bit,
+            grn_o =&gt; verde_bit,
+            blu_o =&gt; azul_bit
+        );
+
+    data_volt_out_o &lt;= to_stdlogicvector(salidas_bit);
+    hs_o &lt;= to_stdulogic(hs_bit);
+    vs_o &lt;= to_stdulogic(vs_bit);
+    red_o &lt;= to_stdulogic(rojo_bit);
+    grn_o &lt;= to_stdulogic(verde_bit);
+    blu_o &lt;= to_stdulogic(azul_bit);
+end adaptador;
+</vhdl>
+  <circuit name="Voltimetro_EP2C5">
+    <a name="circuit" val="Voltimetro_EP2C5" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,30)" name="Text">
+      <a name="text">VOLTÍMETRO EP2C5 — interfaz del núcleo y documentación de fuentes</a>
+      <a name="font" val="SansSerif bold 16" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+    <comp lib="7" loc="(40,345)" name="Text">
+      <a name="text">ARQUITECTURA
+50 MHz -&gt; ffd_en -&gt; 25 MHz
+Ventana compartida: 3300 bloques x 1024 muestras
+Tres canales: muestreo sigma-delta -&gt; conteo -&gt; BCD -&gt; registro
+VGA: contadores de trama + mux_logic + ROM_EP2C5</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+    <comp lib="7" loc="(40,465)" name="Text">
+      <a name="text">PINES EP2C5
+Entradas: CH1 P89, CH2 P88, CH3 P100
+Realimentación: CH1 P87, CH2 P74, CH3 P75
+VGA: HS P79, VS P99, R P96, G P92, B P86
+Fuentes completas: abrir los circuitos Fuente_XX_* en el explorador.</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+    <comp lib="0" loc="(60,180)" name="Pin">
+      <a name="facing" val="east" />
+      <a name="width" val="1" />
+      <a name="output" val="false" />
+      <a name="label" val="clk_i" />
+      <a name="tristate" val="false" />
+    </comp>
+    <wire from="(60,180)" to="(480,180)" />
+    <comp lib="0" loc="(60,200)" name="Pin">
+      <a name="facing" val="east" />
+      <a name="width" val="1" />
+      <a name="output" val="false" />
+      <a name="label" val="rst_i" />
+      <a name="tristate" val="false" />
+    </comp>
+    <wire from="(60,200)" to="(480,200)" />
+    <comp lib="0" loc="(60,220)" name="Pin">
+      <a name="facing" val="east" />
+      <a name="width" val="3" />
+      <a name="output" val="false" />
+      <a name="label" val="data_volt_in_i" />
+      <a name="tristate" val="false" />
+    </comp>
+    <wire from="(60,220)" to="(480,220)" />
+    <comp loc="(700,180)" name="Voltimetro_toplevel_Logisim">
+      <a name="vhdlEntity" val="Voltimetro_toplevel_Logisim" />
+      <a name="facing" val="east" />
+    </comp>
+    <comp lib="0" loc="(1000,180)" name="Pin">
+      <a name="facing" val="west" />
+      <a name="width" val="3" />
+      <a name="output" val="true" />
+      <a name="label" val="data_volt_out_o" />
+      <a name="tristate" val="false" />
+      <a name="labelloc" val="east" />
+    </comp>
+    <wire from="(700,180)" to="(1000,180)" />
+    <comp lib="0" loc="(1000,200)" name="Pin">
+      <a name="facing" val="west" />
+      <a name="width" val="1" />
+      <a name="output" val="true" />
+      <a name="label" val="hs_o" />
+      <a name="tristate" val="false" />
+      <a name="labelloc" val="east" />
+    </comp>
+    <wire from="(700,200)" to="(1000,200)" />
+    <comp lib="0" loc="(1000,220)" name="Pin">
+      <a name="facing" val="west" />
+      <a name="width" val="1" />
+      <a name="output" val="true" />
+      <a name="label" val="vs_o" />
+      <a name="tristate" val="false" />
+      <a name="labelloc" val="east" />
+    </comp>
+    <wire from="(700,220)" to="(1000,220)" />
+    <comp lib="0" loc="(1000,240)" name="Pin">
+      <a name="facing" val="west" />
+      <a name="width" val="1" />
+      <a name="output" val="true" />
+      <a name="label" val="red_o" />
+      <a name="tristate" val="false" />
+      <a name="labelloc" val="east" />
+    </comp>
+    <wire from="(700,240)" to="(1000,240)" />
+    <comp lib="0" loc="(1000,260)" name="Pin">
+      <a name="facing" val="west" />
+      <a name="width" val="1" />
+      <a name="output" val="true" />
+      <a name="label" val="grn_o" />
+      <a name="tristate" val="false" />
+      <a name="labelloc" val="east" />
+    </comp>
+    <wire from="(700,260)" to="(1000,260)" />
+    <comp lib="0" loc="(1000,280)" name="Pin">
+      <a name="facing" val="west" />
+      <a name="width" val="1" />
+      <a name="output" val="true" />
+      <a name="label" val="blu_o" />
+      <a name="tristate" val="false" />
+      <a name="labelloc" val="east" />
+    </comp>
+    <wire from="(700,280)" to="(1000,280)" />
+  </circuit>
+  <circuit name="Fuente_01_acyiib">
+    <a name="circuit" val="Fuente_01_acyiib" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: acyiib.vhd
+
+-- Copyright (c) 2015 Miguel Angel Sagreras                                       --
+--                                                                                --
+-- Permission is hereby granted, free of charge, to any person obtaining a copy   --
+-- of this software and associated documentation files (the "Software"), to deal  --
+-- in the Software without restriction, including without limitation the rights   --
+-- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell      --
+-- copies of the Software, and to permit persons to whom the Software is          --
+-- furnished to do so, subject to the following conditions:                       --
+--                                                                                --
+-- The above copyright notice and this permission notice shall be included in all --
+-- copies or substantial portions of the Software.                                --
+--                                                                                --
+-- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR     --
+-- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,       --
+-- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE    --
+-- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER         --
+-- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,  --
+-- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE  --
+-- SOFTWARE.                                                                      --
+--                                                                                --
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity acyiib is
+	generic (
+		debug : boolean := false);
+	port (
+		osc_50mhz : in std_logic;
+		p1        : inout std_logic_vector(1  to 24);
+		p2_io1    : inout std_logic_vector(3  to 11);
+		p2_in     : in    std_logic_vector(12 to 15);
+		p2_io2    : inout std_logic_vector(16 to 25));
+
+	attribute chip_pin : string;
+	attribute chip_pin of osc_50mhz : signal is "17";
+	attribute chip_pin of p1        : signal is "40,41,42,43,44,45,47,48,51,52,53,55,57,58,59,60,63,64,65,67,69,70,71,72";
+	attribute chip_pin of p2_io1    : signal is "73,74,75,76,79,80,81,86,87";
+	attribute chip_pin of p2_in     : signal is "88,89,90,91";
+	attribute chip_pin of p2_io2    : signal is "92,93,94,96,97,99,100,101,103,104";
+
+	constant osc50mhz_freq : real := 50.0e6;
+
+	alias pin40  is p1(1);
+	alias pin41  is p1(2);
+	alias pin42  is p1(3);
+	alias pin43  is p1(4);
+	alias pin44  is p1(5);
+	alias pin45  is p1(6);
+	alias pin47  is p1(7);
+	alias pin48  is p1(8);
+	alias pin51  is p1(9);
+	alias pin52  is p1(10);
+	alias pin53  is p1(11);
+	alias pin55  is p1(12);
+	alias pin57  is p1(13);
+	alias pin58  is p1(14);
+	alias pin59  is p1(15);
+	alias pin60  is p1(16);
+	alias pin63  is p1(17);
+	alias pin64  is p1(18);
+	alias pin65  is p1(19);
+	alias pin67  is p1(20);
+	alias pin69  is p1(21);
+	alias pin70  is p1(22);
+	alias pin71  is p1(23);
+	alias pin72  is p1(24);
+
+	alias pin73  is p2_io1(3);
+	alias pin74  is p2_io1(4);
+	alias pin75  is p2_io1(5);
+	alias pin76  is p2_io1(6);
+	alias pin79  is p2_io1(7);
+	alias pin80  is p2_io1(8);
+	alias pin81  is p2_io1(9);
+	alias pin86  is p2_io1(10);
+	alias pin87  is p2_io1(11);
+	alias pin88  is p2_in(12);
+	alias pin89  is p2_in(13);
+	alias pin90  is p2_in(14);
+	alias pin91  is p2_in(15);
+	alias pin92  is p2_io2(16);
+	alias pin93  is p2_io2(17);
+	alias pin94  is p2_io2(18);
+	alias pin96  is p2_io2(19);
+	alias pin97  is p2_io2(20);
+	alias pin99  is p2_io2(21);
+	alias pin100 is p2_io2(22);
+	alias pin101 is p2_io2(23);
+	alias pin103 is p2_io2(24);
+	alias pin104 is p2_io2(25);
+
+end;
+
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_02_acyiib_impl">
+    <a name="circuit" val="Fuente_02_acyiib_impl" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: acyiib_impl.vhd
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+-- Conexiones entre la placa EP2C5 y los tres canales del voltímetro.
+architecture voltimetro_3canales of acyiib is
+    signal clk_bit : bit;
+    signal entradas, salidas : bit_vector(2 downto 0);
+    signal hs, vs, rojo, verde, azul : bit;
+begin
+    clk_bit &lt;= to_bit(osc_50mhz);
+    -- Entrada de muestreo y salida de realimentación de cada red RC.
+    entradas(0) &lt;= to_bit(pin89);
+    pin87 &lt;= to_stdulogic(salidas(0));
+    entradas(1) &lt;= to_bit(pin88);
+    pin74 &lt;= to_stdulogic(salidas(1));
+    entradas(2) &lt;= to_bit(pin100);
+    pin75 &lt;= to_stdulogic(salidas(2));
+
+    nucleo : entity work.Voltimetro_toplevel(Voltimetro_toplevel_arq)
+        port map (clk_i =&gt; clk_bit, rst_i =&gt; '0',
+                  data_volt_in_i =&gt; entradas, data_volt_out_o =&gt; salidas,
+                  hs_o =&gt; hs, vs_o =&gt; vs, red_o =&gt; rojo, grn_o =&gt; verde, blu_o =&gt; azul);
+
+    pin79 &lt;= to_stdulogic(hs);
+    pin99 &lt;= to_stdulogic(vs);
+    pin96 &lt;= to_stdulogic(rojo);
+    pin92 &lt;= to_stdulogic(verde);
+    pin86 &lt;= to_stdulogic(azul);
+
+    -- P100 es bidireccional y se usa como entrada. Su salida queda en alta impedancia.
+    pin100 &lt;= 'Z';
+
+    -- Pines bidireccionales sin uso.
+    p1 &lt;= (others =&gt; 'Z');
+    pin73 &lt;= 'Z';
+    pin76 &lt;= 'Z';
+    p2_io1(8 to 9) &lt;= (others =&gt; 'Z');
+    p2_io2(17 to 18) &lt;= (others =&gt; 'Z');
+    p2_io2(20) &lt;= 'Z';
+    p2_io2(23 to 25) &lt;= (others =&gt; 'Z');
+end voltimetro_3canales;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_03_bcd_counter_3d">
+    <a name="circuit" val="Fuente_03_bcd_counter_3d" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: bcd_counter_3d.vhd
+
+-- Contador BCD de 000 a 999. Las tres décadas usan el mismo reloj.
+-- El acarreo de las unidades habilita las decenas y el de las decenas habilita las centenas.
+entity bcd_counter_3d is
+    port (
+        clk   : in  bit;
+        rst   : in  bit;
+        ena   : in  bit;
+        q_out : out bit_vector(11 downto 0)
+    );
+end bcd_counter_3d;
+
+architecture structural of bcd_counter_3d is
+    component bcd_counter is
+        port (
+            clk   : in  bit;
+            rst   : in  bit;
+            ena   : in  bit;
+            q_out : out bit_vector(3 downto 0);
+            co    : out bit
+        );
+    end component;
+    signal q_u, q_t, q_h : bit_vector(3 downto 0);
+    signal co_u, co_t    : bit;
+begin
+    U1: bcd_counter port map(clk =&gt; clk, rst =&gt; rst, ena =&gt; ena,  q_out =&gt; q_u, co =&gt; co_u);
+    T1: bcd_counter port map(clk =&gt; clk, rst =&gt; rst, ena =&gt; co_u, q_out =&gt; q_t, co =&gt; co_t);
+    H1: bcd_counter port map(clk =&gt; clk, rst =&gt; rst, ena =&gt; co_t, q_out =&gt; q_h, co =&gt; open);
+
+    q_out &lt;= q_h &amp; q_t &amp; q_u;
+end structural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_04_bcd_counter">
+    <a name="circuit" val="Fuente_04_bcd_counter" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: bcd_counter.vhd
+
+-- Dígito BCD con habilitación y acarreo para la década siguiente.
+entity bcd_counter is
+    port (
+        clk    : in bit;
+        rst    : in bit;
+        ena    : in bit;
+        q_out  : out bit_vector(3 downto 0);
+        co     : out bit
+    );
+end bcd_counter;
+
+
+architecture structural of bcd_counter is
+    component ffd is
+        port(
+            clk : in bit;
+            rst : in bit;
+            d   : in bit;
+            q   : out bit
+        );
+    end component;
+
+    signal q_int : bit_vector(3 downto 0);
+    signal d_int : bit_vector(3 downto 0);
+    signal t_int : bit_vector(3 downto 0);
+    signal es_nueve : bit;
+    signal rst_int : bit;
+
+begin
+    -- Al contar desde nueve, el dígito vuelve a cero y habilita la década siguiente.
+    es_nueve &lt;= q_int(3) and not q_int(2) and not q_int(1) and q_int(0);
+    rst_int &lt;= rst or (ena and es_nueve);
+    co &lt;= ena and es_nueve;
+
+    -- Cada bit conmuta cuando se habilita la cuenta y todos los bits inferiores valen uno.
+    t_int(0) &lt;= ena;
+    t_int(1) &lt;= q_int(0) and ena;
+    t_int(2) &lt;= q_int(1) and q_int(0) and ena;
+    t_int(3) &lt;= q_int(2) and q_int(1) and q_int(0) and ena;
+
+    d_int(0) &lt;= q_int(0) xor t_int(0);
+    d_int(1) &lt;= q_int(1) xor t_int(1);
+    d_int(2) &lt;= q_int(2) xor t_int(2);
+    d_int(3) &lt;= q_int(3) xor t_int(3);
+
+    ffd0: ffd port map(clk =&gt; clk, rst =&gt; rst_int, d =&gt; d_int(0), q =&gt; q_int(0));
+    ffd1: ffd port map(clk =&gt; clk, rst =&gt; rst_int, d =&gt; d_int(1), q =&gt; q_int(1));
+    ffd2: ffd port map(clk =&gt; clk, rst =&gt; rst_int, d =&gt; d_int(2), q =&gt; q_int(2));
+    ffd3: ffd port map(clk =&gt; clk, rst =&gt; rst_int, d =&gt; d_int(3), q =&gt; q_int(3));
+
+    q_out &lt;= q_int;
+
+end structural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_05_bin_counter">
+    <a name="circuit" val="Fuente_05_bin_counter" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: bin_counter.vhd
+
+-- Una ventana contiene 3300 bloques de 1024 muestras a 25 MHz.
+entity bin_counter is
+    port (
+        clk : in  bit;
+        rst : in  bit;
+        tc  : out bit
+    );
+end bin_counter;
+
+architecture structural of bin_counter is
+    signal fin_bloque, fin_decena, ultima_decena : bit;
+begin
+    muestras : entity work.contador_binario10(estructural)
+        generic map (LAST =&gt; "1111111111") -- 1023
+        port map (clk_i =&gt; clk, rst_i =&gt; rst, ena_i =&gt; '1',
+                  q_o =&gt; open, ultimo_o =&gt; fin_bloque);
+
+    bloques : entity work.bcd_counter(structural)
+        port map (clk =&gt; clk, rst =&gt; rst, ena =&gt; fin_bloque,
+                  q_out =&gt; open, co =&gt; fin_decena);
+
+    decenas : entity work.contador_binario10(estructural)
+        generic map (LAST =&gt; "0101001001") -- 0 a 329
+        port map (clk_i =&gt; clk, rst_i =&gt; rst, ena_i =&gt; fin_decena,
+                  q_o =&gt; open, ultimo_o =&gt; ultima_decena);
+
+    -- El pulso coincide con la última muestra. La ventana siguiente empieza en el próximo flanco.
+    tc &lt;= fin_decena and ultima_decena;
+end structural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_06_canal_medicion">
+    <a name="circuit" val="Fuente_06_canal_medicion" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: canal_medicion.vhd
+
+-- Un canal de medición cuenta las muestras altas durante la ventana común.
+entity canal_medicion is
+    port (
+        clk_i, rst_i, entrada_i, fin_ventana_i : in bit;
+        feedback_o : out bit;
+        lectura_o : out bit_vector(11 downto 0)
+    );
+end canal_medicion;
+
+architecture estructural of canal_medicion is
+    signal muestra_q, muestra_sync, ultima_alta, fin_bloque_alto, suma_centesima : bit;
+    signal borrar_fraccion, publicar, borrar_bcd : bit;
+    signal bloques_altos : bit_vector(3 downto 0);
+    signal cuenta_bcd : bit_vector(11 downto 0);
+begin
+    entrada : entity work.sigma_delta(structural)
+        port map (clk =&gt; clk_i, rst =&gt; rst_i,
+                  data_volt_in =&gt; entrada_i, data_volt_out =&gt; muestra_q);
+
+    -- La red RC recibe la muestra invertida por el pin de realimentación.
+    feedback_o &lt;= not muestra_q;
+
+    -- La realimentación usa la primera etapa. Los contadores reciben la muestra
+    -- después de un flanco adicional para estabilizarla dentro del circuito.
+    sincronizar_muestra : entity work.ffd(ffd_arq)
+        port map (clk =&gt; clk_i, rst =&gt; rst_i, d =&gt; muestra_q, q =&gt; muestra_sync);
+
+    -- Una centésima equivale a diez bloques de 1024 muestras altas.
+    borrar_fraccion &lt;= rst_i or fin_ventana_i;
+    fraccion : entity work.contador_binario10(estructural)
+        generic map (LAST =&gt; "1111111111") -- 1023
+        port map (clk_i =&gt; clk_i, rst_i =&gt; borrar_fraccion, ena_i =&gt; muestra_sync,
+                  q_o =&gt; open, ultimo_o =&gt; ultima_alta);
+    fin_bloque_alto &lt;= muestra_sync and ultima_alta;
+    bloques : entity work.bcd_counter(structural)
+        port map (clk =&gt; clk_i, rst =&gt; borrar_fraccion, ena =&gt; fin_bloque_alto,
+                  q_out =&gt; bloques_altos, co =&gt; open);
+
+    -- Al completar el quinto bloque de cada decena, la fracción redondea hacia arriba.
+    suma_centesima &lt;= fin_bloque_alto when bloques_altos = "0100" else '0';
+    borrar_bcd &lt;= rst_i or publicar;
+    contador : entity work.bcd_counter_3d(structural)
+        port map (clk =&gt; clk_i, rst =&gt; borrar_bcd,
+                  ena =&gt; suma_centesima, q_out =&gt; cuenta_bcd);
+
+    -- La última muestra aún puede sumar una centésima. En el flanco siguiente se guarda
+    -- el BCD completo mientras la fracción cuenta la primera muestra de la nueva ventana.
+    retardo_captura : entity work.ffd(ffd_arq)
+        port map (clk =&gt; clk_i, rst =&gt; rst_i, d =&gt; fin_ventana_i, q =&gt; publicar);
+    resultado : entity work.reg_12bit(structural)
+        port map (clk =&gt; clk_i, rst =&gt; rst_i, ena =&gt; publicar,
+                  d_in =&gt; cuenta_bcd, q_out =&gt; lectura_o);
+end estructural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_07_contador_binario10">
+    <a name="circuit" val="Fuente_07_contador_binario10" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: contador_binario10.vhd
+
+-- Contador síncrono de 10 bits con habilitación. LAST fija el último valor del recorrido.
+
+entity contador_binario10 is
+    generic (LAST : bit_vector(9 downto 0));
+    port (
+        clk_i, rst_i, ena_i : in bit;
+        q_o                : out bit_vector(9 downto 0);
+        ultimo_o           : out bit
+    );
+end contador_binario10;
+
+architecture estructural of contador_binario10 is
+    signal q, d, t, coincide : bit_vector(9 downto 0);
+    signal ultimo, reset_ff : bit;
+begin
+    -- La salida de fin de cuenta se activa cuando todos los bits coinciden con LAST.
+    ultimo &lt;= coincide(9) and coincide(8) and coincide(7) and coincide(6)
+          and coincide(5) and coincide(4) and coincide(3) and coincide(2)
+          and coincide(1) and coincide(0);
+
+    -- El retorno a cero ocurre en el siguiente flanco habilitado.
+    reset_ff &lt;= rst_i or (ultimo and ena_i);
+
+    -- El acarreo habilita la conmutación del bit siguiente.
+    t(0) &lt;= ena_i;
+    t(1) &lt;= t(0) and q(0);
+    t(2) &lt;= t(1) and q(1);
+    t(3) &lt;= t(2) and q(2);
+    t(4) &lt;= t(3) and q(3);
+    t(5) &lt;= t(4) and q(4);
+    t(6) &lt;= t(5) and q(5);
+    t(7) &lt;= t(6) and q(6);
+    t(8) &lt;= t(7) and q(7);
+    t(9) &lt;= t(8) and q(8);
+
+    bits_ff : for i in 0 to 9 generate
+        coincide(i) &lt;= not (q(i) xor LAST(i));
+        d(i) &lt;= q(i) xor t(i);
+        ff : entity work.ffd(ffd_arq)
+            port map (clk =&gt; clk_i, rst =&gt; reset_ff, d =&gt; d(i), q =&gt; q(i));
+    end generate;
+
+    q_o &lt;= q;
+    ultimo_o &lt;= ultimo;
+end estructural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_08_ffd">
+    <a name="circuit" val="Fuente_08_ffd" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: ffd.vhd
+
+-- Biestable D de flanco ascendente con borrado sincrónico activo en alto.
+entity ffd is
+	port(
+		clk	: in bit;
+		rst : in bit;
+		d	: in bit;
+		q	: out bit
+	);
+end ffd;
+
+architecture ffd_arq of ffd is
+begin
+	process(clk) 
+	begin
+		if clk'event and clk = '1' then
+			if rst = '1' then
+				q &lt;= '0';
+			else
+				q &lt;= d;
+			end if;
+		end if; 
+	end process;
+end;
+
+-- Con la habilitación en cero, la realimentación de Q conserva el dato.
+entity ffd_en is
+    port (
+        clk_i, rst_i, ena_i, d_i : in bit;
+        q_o : out bit
+    );
+end ffd_en;
+
+architecture adaptador of ffd_en is
+    signal q_int, d_int : bit;
+begin
+    d_int &lt;= (ena_i and d_i) or (not ena_i and q_int);
+    base_ff : entity work.ffd(ffd_arq)
+        port map (clk =&gt; clk_i, rst =&gt; rst_i, d =&gt; d_int, q =&gt; q_int);
+    q_o &lt;= q_int;
+end adaptador;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_09_mux_logic">
+    <a name="circuit" val="Fuente_09_mux_logic" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: mux_logic.vhd
+
+-- Tres lecturas d.ddV centradas en una pantalla de 800 x 600.
+library ieee;
+use ieee.numeric_bit.all;
+
+entity mux_logic is
+    port (
+        grupo_x, pixel_y : in  bit_vector(9 downto 0);
+        reg1, reg2, reg3 : in  bit_vector(11 downto 0);
+        char_out         : out bit_vector(3 downto 0);
+        font_col, font_row : out bit_vector(2 downto 0)
+    );
+end mux_logic;
+
+architecture structural of mux_logic is
+    constant COD_V       : bit_vector(3 downto 0) := "1010";
+    constant COD_PUNTO   : bit_vector(3 downto 0) := "1011";
+    constant COD_ESPACIO : bit_vector(3 downto 0) := "1100";
+
+    -- Cada columna horizontal del contador representa ocho píxeles.
+    type tabla_coord is array (0 to 127) of bit_vector(2 downto 0);
+    function columna_celda(local : natural) return natural is
+    begin
+        if local &lt; 2 then return 0;
+        elsif local &gt;= 18 then return 7;
+        else return (local - 2) / 2;
+        end if;
+    end function;
+
+    function columnas return tabla_coord is
+        variable tabla : tabla_coord := (others =&gt; "000");
+        variable local : natural range 0 to 19;
+        variable columna : natural range 0 to 7;
+    begin
+        -- Las cifras ocupan celdas de 160 píxeles. Dos grupos por columna
+        -- de la fuente dan puntos de 16 x 16 píxeles, centrados en cada celda.
+        for x in 5 to 94 loop
+            if x &lt; 25 then
+                local := x - 5;
+                columna := columna_celda(local);
+            elsif x &lt; 35 then
+                local := x - 25;
+                if local &lt; 3 then columna := 0;
+                elsif local &lt; 5 then columna := 3;
+                elsif local &lt; 7 then columna := 4;
+                else columna := 7;
+                end if;
+            else
+                local := (x - 35) mod 20;
+                columna := columna_celda(local);
+            end if;
+            tabla(x) := bit_vector(to_unsigned(columna, 3));
+        end loop;
+        return tabla;
+    end function;
+    function filas return tabla_coord is
+        variable tabla : tabla_coord := (others =&gt; "111");
+    begin
+        -- Siete filas visibles, cada una de 16 líneas; los márgenes centran
+        -- el carácter en su franja de 200 líneas. La octava fila está vacía.
+        for y in 0 to 74 loop
+            if y mod 25 &gt;= 5 and y mod 25 &lt; 19 then
+                tabla(y) := bit_vector(to_unsigned(((y mod 25) - 5) / 2, 3));
+            end if;
+        end loop;
+        return tabla;
+    end function;
+    constant col_rom : tabla_coord := columnas;
+    constant fila_rom : tabla_coord := filas;
+    signal lectura : bit_vector(11 downto 0);
+    signal x, y : unsigned(9 downto 0);
+begin
+    x &lt;= unsigned(grupo_x);
+    y &lt;= unsigned(pixel_y);
+    lectura &lt;= reg1 when y &lt; 200 else reg2 when y &lt; 400 else reg3;
+    char_out &lt;= COD_ESPACIO when y &gt;= 600 or x &lt; 5 or x &gt;= 95 else
+                lectura(11 downto 8) when x &lt; 25 else
+                COD_PUNTO when x &lt; 35 else
+                lectura(7 downto 4) when x &lt; 55 else
+                lectura(3 downto 0) when x &lt; 75 else COD_V;
+
+    font_col &lt;= col_rom(to_integer(x(6 downto 0)));
+    font_row &lt;= fila_rom(to_integer(y(9 downto 3)));
+end structural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_10_reg_12bit">
+    <a name="circuit" val="Fuente_10_reg_12bit" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: reg_12bit.vhd
+
+-- Registro de 12 bits. Una habilitación común permite capturar los tres dígitos BCD a la vez.
+entity reg_12bit is
+    port (
+        clk   : in  bit;
+        rst   : in  bit;
+        ena   : in  bit;
+        d_in  : in  bit_vector(11 downto 0);
+        q_out : out bit_vector(11 downto 0)
+    );
+end reg_12bit;
+
+architecture structural of reg_12bit is
+    component ffd_en is
+        port(
+            clk_i : in  bit;
+            rst_i : in  bit;
+            ena_i : in  bit;
+            d_i   : in  bit;
+            q_o   : out bit
+        );
+    end component;
+begin
+    ff_gen: for i in 0 to 11 generate
+        f: ffd_en port map(clk_i =&gt; clk, rst_i =&gt; rst, ena_i =&gt; ena,
+                        d_i =&gt; d_in(i), q_o =&gt; q_out(i));
+    end generate;
+end structural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_11_ROM_EP2C5">
+    <a name="circuit" val="Fuente_11_ROM_EP2C5" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: ROM_EP2C5.vhd
+
+entity ROM is
+    port (
+		clk			: in bit;
+		char_address: in bit_vector(3 downto 0);
+		font_col	: in bit_vector(2 downto 0);
+		font_row	: in bit_vector(2 downto 0);
+		data_out	: out bit
+	);
+end;
+architecture ROM_arq of ROM is
+
+	signal fila_rom_bin: bit_vector(6 downto 0);
+
+	type ROM_type is array(0 to 127) of bit_vector(0 to 7);
+
+	constant ROM: ROM_type :=(
+		
+		x"3C",x"42",x"42",x"42",x"42",x"42",x"3C",x"00", -- Caracter '0'
+		x"08",x"18",x"08",x"08",x"08",x"08",x"1C",x"00", -- Caracter '1'
+		x"3C",x"42",x"04",x"08",x"10",x"20",x"7E",x"00", -- Caracter '2'
+		x"3C",x"42",x"02",x"0C",x"02",x"42",x"3C",x"00", -- Caracter '3'
+		x"0C",x"14",x"24",x"44",x"44",x"7E",x"04",x"00", -- Caracter '4'
+		x"7C",x"40",x"40",x"3C",x"02",x"42",x"3C",x"00", -- Caracter '5'
+		x"3C",x"40",x"40",x"7C",x"42",x"42",x"3C",x"00", -- Caracter '6'
+		x"3E",x"02",x"04",x"08",x"10",x"10",x"10",x"00", -- Caracter '7'
+		x"1C",x"22",x"22",x"1C",x"22",x"22",x"1C",x"00", -- Caracter '8'
+		x"1C",x"22",x"22",x"22",x"1E",x"02",x"1C",x"00", -- Caracter '9' 
+		x"42",x"42",x"42",x"24",x"24",x"18",x"18",x"00", -- Caracter 'V'
+		x"00",x"00",x"00",x"00",x"00",x"18",x"18",x"00", -- Caracter '.'
+		x"00",x"00",x"00",x"00",x"00",x"00",x"00",x"00", -- Caracter ' ' 
+		x"00",x"00",x"00",x"3C",x"00",x"00",x"00",x"00", -- Caracter '-' 
+		x"00",x"00",x"00",x"3C",x"00",x"00",x"00",x"00", -- Caracter '-' 
+		x"00",x"00",x"00",x"3C",x"00",x"00",x"00",x"00"  -- Caracter '-' 
+	);
+	
+	function conv_to_integer (a: bit_vector) return natural is
+		variable result: natural := 0;
+	begin
+		for i in a'range loop
+			if a(i)='1' then
+				result:= result + 2**i;
+			end if;
+		end loop;
+		return result;
+	end;
+
+begin
+
+	fila_rom_bin &lt;= char_address &amp; font_row;
+	
+	process(clk)
+    begin
+        if clk'event and clk = '1' then
+            data_out &lt;= ROM(conv_to_integer(fila_rom_bin))(conv_to_integer(font_col));
+        end if;
+    end process;
+
+end; 
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_12_sigma_delta">
+    <a name="circuit" val="Fuente_12_sigma_delta" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: sigma_delta.vhd
+
+-- El biestable muestrea el nivel lógico del pin conectado a la red RC.
+entity sigma_delta is
+    port (
+        clk           : in bit;
+        rst           : in bit;
+        data_volt_in  : in bit;
+        data_volt_out : out bit
+    );
+end sigma_delta;
+
+architecture structural of sigma_delta is
+    component ffd is
+        port(
+            clk : in bit;
+            rst : in bit;
+            d   : in bit;
+            q   : out bit
+        );
+    end component;
+begin
+    ffd_inst: ffd
+        port map(
+            clk =&gt; clk,
+            rst =&gt; rst,
+            d   =&gt; data_volt_in,
+            q   =&gt; data_volt_out
+        );
+end structural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_13_Vga_lab">
+    <a name="circuit" val="Fuente_13_Vga_lab" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: Vga_lab.vhd
+
+-- Salida analógica SVGA de 800 x 600 (VESA DMT 09h) con reloj interno de 25 MHz.
+library ieee;
+use ieee.numeric_bit.all;
+
+entity Vga_lab is
+    port (
+        clk_i : in bit;
+        reg1_i, reg2_i, reg3_i : in bit_vector(11 downto 0);
+        hs_o, vs_o, red_o, grn_o, blu_o : out bit
+    );
+end Vga_lab;
+
+architecture estructural of Vga_lab is
+    signal grupo_x, v : bit_vector(9 downto 0);
+    signal fin_grupo, ultimo_grupo : bit;
+    signal fin_linea, fin_cuadro, captura_cuadro : bit;
+    signal reg1_frame, reg2_frame, reg3_frame : bit_vector(11 downto 0);
+    signal font_col, font_row : bit_vector(2 downto 0);
+    signal hs, vs, punto_rom : bit;
+    signal caracter : bit_vector(3 downto 0);
+
+begin
+    -- Ocho píxeles SVGA a 40 MHz duran 200 ns, exactamente cinco ciclos a 25 MHz.
+    tiempo_grupo : entity work.contador_binario10(estructural)
+        generic map (LAST =&gt; "0000000100") -- 5 ciclos por grupo
+        port map (clk_i =&gt; clk_i, rst_i =&gt; '0', ena_i =&gt; '1',
+                  q_o =&gt; open, ultimo_o =&gt; fin_grupo);
+
+    horizontal : entity work.contador_binario10(estructural)
+        generic map (LAST =&gt; "0010000011") -- 132 grupos por línea
+        port map (clk_i =&gt; clk_i, rst_i =&gt; '0', ena_i =&gt; fin_grupo,
+                  q_o =&gt; grupo_x, ultimo_o =&gt; ultimo_grupo);
+    fin_linea &lt;= fin_grupo and ultimo_grupo;
+
+    -- El contador vertical avanza un paso al terminar cada línea.
+    vertical : entity work.contador_binario10(estructural)
+        generic map (LAST =&gt; "1001110011") -- 628 líneas por cuadro
+        port map (clk_i =&gt; clk_i, rst_i =&gt; '0', ena_i =&gt; fin_linea,
+                  q_o =&gt; v, ultimo_o =&gt; fin_cuadro);
+
+    -- HS es positivo en los píxeles 840 a 967. VS es positivo en las líneas 601 a 604.
+    hs &lt;= '1' when unsigned(grupo_x) &gt;= 105 and unsigned(grupo_x) &lt; 121 else '0';
+    vs &lt;= '1' when unsigned(v) &gt;= 601 and unsigned(v) &lt; 605 else '0';
+
+    -- Las tres lecturas cambian juntas entre dos cuadros.
+    captura_cuadro &lt;= fin_linea and fin_cuadro;
+    frame1 : entity work.reg_12bit(structural)
+        port map (clk =&gt; clk_i, rst =&gt; '0', ena =&gt; captura_cuadro,
+                  d_in =&gt; reg1_i, q_out =&gt; reg1_frame);
+    frame2 : entity work.reg_12bit(structural)
+        port map (clk =&gt; clk_i, rst =&gt; '0', ena =&gt; captura_cuadro,
+                  d_in =&gt; reg2_i, q_out =&gt; reg2_frame);
+    frame3 : entity work.reg_12bit(structural)
+        port map (clk =&gt; clk_i, rst =&gt; '0', ena =&gt; captura_cuadro,
+                  d_in =&gt; reg3_i, q_out =&gt; reg3_frame);
+
+    texto : entity work.mux_logic(structural)
+        port map (grupo_x =&gt; grupo_x, pixel_y =&gt; v,
+                  reg1 =&gt; reg1_frame, reg2 =&gt; reg2_frame, reg3 =&gt; reg3_frame,
+                  char_out =&gt; caracter, font_col =&gt; font_col, font_row =&gt; font_row);
+
+    fuente : entity work.ROM(ROM_arq)
+        port map (clk =&gt; clk_i, char_address =&gt; caracter,
+                  font_col =&gt; font_col, font_row =&gt; font_row, data_out =&gt; punto_rom);
+
+    -- La ROM registra un píxel por flanco. HS y VS llevan el mismo retardo.
+    ret_hs : entity work.ffd(ffd_arq)
+        port map (clk =&gt; clk_i, rst =&gt; '0', d =&gt; hs, q =&gt; hs_o);
+    ret_vs : entity work.ffd(ffd_arq)
+        port map (clk =&gt; clk_i, rst =&gt; '0', d =&gt; vs, q =&gt; vs_o);
+
+    red_o &lt;= punto_rom;
+    grn_o &lt;= punto_rom;
+    blu_o &lt;= punto_rom;
+end estructural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_14_Voltimetro_toplevel">
+    <a name="circuit" val="Fuente_14_Voltimetro_toplevel" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: Voltimetro_toplevel.vhd
+
+----------------------------------------------------------------------------------
+-- Modulo 		Voltimetro_toplevel
+-- Descripcion  Voltimetro implementado con un modulador sigma-delta
+-- Placa        Altera EP2C5
+-- Autor 		Electronica Digital I
+--        		Escuela de Ciencia y Tecnologia - Universidad de San Martin
+--
+-- Fecha 		01/09/2020
+-- NOTA: copia del top-level de la catedra con SOLO los puertos data_volt_* ampliados
+--       a 3 canales (bit_vector(2 downto 0)). El resto es identico.
+-- Actualizado  30/06/2026
+----------------------------------------------------------------------------------
+
+entity Voltimetro_toplevel is
+	port(
+		clk_i			: in bit;
+		rst_i			: in bit;
+		data_volt_in_i	: in bit_vector(2 downto 0);
+		data_volt_out_o	: out bit_vector(2 downto 0);
+		hs_o 			: out bit;
+		vs_o 			: out bit;
+		red_o 			: out bit;
+		grn_o 			: out bit;
+        blu_o 			: out bit
+	);
+	
+end Voltimetro_toplevel;
+
+architecture Voltimetro_toplevel_arq of Voltimetro_toplevel is
+
+	-------------------------------------------------------------------------------------
+	-- Declaracion del componente voltimetro
+	--   Este componente incluye el bloque de procesamiento de datos y control y el
+	--   flip-flop de entrada
+	-------------------------------------------------------------------------------------
+	component Voltimetro is
+		port(
+			clk_i      		: in bit;
+			rst_i      		: in bit;
+			data_volt_in_i  : in bit_vector(2 downto 0);
+			data_volt_out_o : out bit_vector(2 downto 0);
+			hs_o    		: out bit;
+			vs_o    		: out bit;
+			red_o  			: out bit;
+			grn_o  			: out bit;
+			blu_o  			: out bit
+		);
+	end component Voltimetro;
+	
+	-------------------------------------------------------------------------------------
+	-- Declaracion del componente generador de reloj
+	--   Se implementa con un ffd, alimentandolo con su propia salida negada
+	-------------------------------------------------------------------------------------
+	component ffd_en is
+		port(
+			clk_i : in bit;
+			rst_i : in bit;
+			ena_i : in bit;
+			d_i   : in bit;
+	  		q_o   : out bit
+		);
+    end component;
+    
+	signal clk25MHz, clk25MHz_n	: bit;
+	
+begin
+
+	-- Generador del reloj lento
+    ffd_i: ffd_en
+        port map(
+            clk_i =&gt; clk_i,     -- reloj del sistema (50 MHz)
+            rst_i =&gt; '0',
+            ena_i =&gt; '1',
+            d_i   =&gt; clk25MHz_n,
+            q_o   =&gt; clk25MHz   -- reloj generado (25 MHz)
+        );
+
+    clk25MHz_n &lt;= not clk25MHz;
+
+	-- Instancia del bloque voltimetro
+	voltimetro_i: Voltimetro
+		port map(
+            clk_i			=&gt; clk25MHz,
+            rst_i			=&gt; rst_i,
+            data_volt_in_i	=&gt; data_volt_in_i,
+            data_volt_out_o	=&gt; data_volt_out_o,
+            hs_o			=&gt; hs_o,
+            vs_o			=&gt; vs_o,
+            red_o			=&gt; red_o,
+            grn_o			=&gt; grn_o,
+            blu_o			=&gt; blu_o
+        );
+
+end Voltimetro_toplevel_arq;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+  <circuit name="Fuente_15_Voltimetro">
+    <a name="circuit" val="Fuente_15_Voltimetro" />
+    <a name="appearance" val="logisim_evolution" />
+    <comp lib="7" loc="(40,40)" name="Text">
+      <a name="text">ARCHIVO ORIGINAL: Voltimetro.vhd
+
+-- Los tres canales comparten la ventana de medición y envían sus lecturas al controlador VGA.
+entity Voltimetro is
+    port (
+        clk_i, rst_i : in bit;
+        data_volt_in_i : in bit_vector(2 downto 0);
+        data_volt_out_o : out bit_vector(2 downto 0);
+        hs_o, vs_o, red_o, grn_o, blu_o : out bit
+    );
+end Voltimetro;
+
+architecture estructural of Voltimetro is
+    signal fin_ventana : bit;
+    signal lectura1, lectura2, lectura3 : bit_vector(11 downto 0);
+begin
+    ventana : entity work.bin_counter(structural)
+        port map (clk =&gt; clk_i, rst =&gt; rst_i, tc =&gt; fin_ventana);
+
+    canal1 : entity work.canal_medicion(estructural)
+        port map (clk_i =&gt; clk_i, rst_i =&gt; rst_i, entrada_i =&gt; data_volt_in_i(0),
+                  fin_ventana_i =&gt; fin_ventana, feedback_o =&gt; data_volt_out_o(0),
+                  lectura_o =&gt; lectura1);
+    canal2 : entity work.canal_medicion(estructural)
+        port map (clk_i =&gt; clk_i, rst_i =&gt; rst_i, entrada_i =&gt; data_volt_in_i(1),
+                  fin_ventana_i =&gt; fin_ventana, feedback_o =&gt; data_volt_out_o(1),
+                  lectura_o =&gt; lectura2);
+    canal3 : entity work.canal_medicion(estructural)
+        port map (clk_i =&gt; clk_i, rst_i =&gt; rst_i, entrada_i =&gt; data_volt_in_i(2),
+                  fin_ventana_i =&gt; fin_ventana, feedback_o =&gt; data_volt_out_o(2),
+                  lectura_o =&gt; lectura3);
+
+    pantalla : entity work.Vga_lab(estructural)
+        port map (clk_i =&gt; clk_i, reg1_i =&gt; lectura1, reg2_i =&gt; lectura2, reg3_i =&gt; lectura3,
+                  hs_o =&gt; hs_o, vs_o =&gt; vs_o, red_o =&gt; red_o, grn_o =&gt; grn_o, blu_o =&gt; blu_o);
+end estructural;
+</a>
+      <a name="font" val="Monospaced plain 10" />
+      <a name="halign" val="left" />
+      <a name="valign" val="top" />
+    </comp>
+  </circuit>
+</project>

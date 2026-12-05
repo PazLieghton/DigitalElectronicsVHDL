@@ -7,7 +7,7 @@ Slack : 19.235
 TNS   : 0.000
 
 Type  : Slow Model Setup 'clk_25'
-Slack : 20.431
+Slack : 19.356
 TNS   : 0.000
 
 Type  : Slow Model Hold 'clk_25'
@@ -31,7 +31,7 @@ Slack : 19.665
 TNS   : 0.000
 
 Type  : Fast Model Setup 'clk_25'
-Slack : 34.161
+Slack : 33.826
 TNS   : 0.000
 
 Type  : Fast Model Hold 'clk_25'

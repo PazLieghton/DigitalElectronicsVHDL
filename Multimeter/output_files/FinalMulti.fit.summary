@@ -1,12 +1,12 @@
-Fitter Status : Successful - Fri Dec 04 17:06:13 2026
+Fitter Status : Successful - Fri Dec 04 20:58:18 2026
 Quartus II 64-Bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition
 Revision Name : FinalMulti
 Top-level Entity Name : acyiib
 Family : Cyclone II
 Device : EP2C5T144C8
 Timing Models : Final
-Total logic elements : 472 / 4,608 ( 10 % )
-    Total combinational functions : 417 / 4,608 ( 9 % )
+Total logic elements : 465 / 4,608 ( 10 % )
+    Total combinational functions : 414 / 4,608 ( 9 % )
     Dedicated logic registers : 215 / 4,608 ( 5 % )
 Total registers : 215
 Total pins : 48 / 89 ( 54 % )
